@@ -4,6 +4,10 @@
 
 基础资料在 [claude-xiaohao-1225-1 / TokyoBlues](https://github.com/ssttmkkw-hue/claude-xiaohao-1225-1/tree/main/TokyoBlues)，那边的文件没有改动，截图也没有复制过来。
 
+## 先玩一段：新宿短篇《半个面包》
+
+原作者讲得最细的新宿双线，已经做成可以玩的短篇，在 [shinjuku-demo](shinjuku-demo/)。用浏览器打开 `index.html` 就能玩，说明见那边的 [README](shinjuku-demo/README.md)。
+
 ## 四条走向
 
 | | 她是谁 | 味道 | 结局 |

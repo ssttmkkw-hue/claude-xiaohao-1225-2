@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>半个面包</title>
+<meta name="claude:search" content="《半个面包》，东京蓝调的新宿短篇，一部十到十五分钟的中文视觉小说。点击推进对白，做几次选择，用线索卡推理一个女孩去了哪里。夜晚街头与便利店的手绘矢量画面，带合成音乐。别名：互动小说、文字冒险、Galgame 试玩。">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Long+Cang&family=Noto+Sans+SC:wght@400;500;700;900&family=Noto+Serif+SC:wght@700;900&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main id="game">
+  <div id="bg" class="pic"></div>
+  <canvas id="rain" aria-hidden="true"></canvas>
+  <div id="cast" aria-hidden="true"></div>
+  <div id="cg" class="pic" hidden></div>
+  <div id="cat" aria-hidden="true"></div>
+  <nav id="bar" hidden>
+    <span id="place"></span>
+    <button id="bLog" type="button">记录</button>
+    <button id="bAuto" type="button" aria-pressed="false">自动</button>
+    <button id="bSet" type="button">设置</button>
+  </nav>
+  <div id="toast" role="status"></div>
+  <section id="box" hidden>
+    <div id="thread" aria-hidden="true"><i id="ta"></i><i id="tk"></i><i id="tb"></i><b id="needle"></b></div>
+    <div id="choices"></div>
+    <div id="say" tabindex="0" role="button" aria-label="继续">
+      <h2 id="who"></h2>
+      <p id="text" aria-live="polite"></p>
+      <span id="next" aria-hidden="true"></span>
+    </div>
+  </section>
+  <div id="card" hidden><p></p></div>
+</main>
+
+<section id="title">
+  <div class="pic" id="poster"></div>
+  <div class="head">
+    <svg id="logo" viewBox="0 0 640 190" role="img" aria-label="半个面包">
+      <text class="sew" x="324" y="146" text-anchor="middle" aria-hidden="true">半个面包</text>
+      <text class="patch" x="324" y="146" text-anchor="middle">半个面包</text>
+    </svg>
+    <p>东京蓝调　新宿短篇</p>
+  </div>
+  <div class="menu">
+    <button id="bGo" type="button" class="main">开始</button>
+    <button id="bCont" type="button" hidden>接着上次</button>
+    <p>十到十五分钟，开着声音更好。故事涉及离家的少年少女与死亡，不描写经过。人物与店铺均为虚构。</p>
+  </div>
+</section>
+
+<section id="logic" class="sheet" hidden aria-label="她会去哪里">
+  <div class="in">
+    <h2>她会去哪里？</h2>
+    <p class="tip">挑两张线索放在一起，看看能想到什么。想够了，就选一个地方去找她。只有一次机会。</p>
+    <div id="cards"></div>
+    <ul id="infer"></ul>
+    <div id="places"></div>
+  </div>
+</section>
+
+<section id="letter" class="sheet" hidden aria-label="信"><div class="paper"><div id="ltext"></div></div><button id="bLetter" type="button" class="main">把信折好</button></section>
+
+<section id="panel" class="sheet" hidden>
+  <div class="in"><header><h2 id="ptitle"></h2><button id="bClose" type="button">关闭</button></header><div id="pbody"></div></div>
+</section>
+
+<section id="end" hidden>
+  <div class="pic" id="endpic"></div>
+  <div class="in">
+    <h2>半个面包</h2>
+    <p>完</p>
+    <div id="recap"></div>
+    <button id="bAgain" type="button" class="main">再玩一次，换个选择</button>
+  </div>
+</section>
+
+<script src="story.js"></script>
+<script src="art.js"></script>
+<script src="audio.js"></script>
+<script src="engine.js"></script>
+</body>
+</html>
