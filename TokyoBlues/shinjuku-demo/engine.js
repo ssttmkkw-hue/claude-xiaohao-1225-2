@@ -47,8 +47,8 @@ const saved = load(); if (saved.opt) opt = { ...opt, ...saved.opt };
 
 /* ---------- 画面 ---------- */
 let rainOn = false;
-const setBg = n => { S.bg = n; $('bg').innerHTML = Art.bg(n); };
-const setCg = n => { S.cg = n === 'off' ? '' : n; $('cg').hidden = !S.cg; if (S.cg) $('cg').innerHTML = Art.cg(S.cg); $('cast').hidden = $('cat').hidden = !!S.cg; if (!S.cg) drawCat(); };
+const setBg = n => { S.bg = n; Art.put($('bg'), Art.bg(n)); };
+const setCg = n => { S.cg = n === 'off' ? '' : n; $('cg').hidden = !S.cg; if (S.cg) Art.put($('cg'), Art.cg(S.cg)); else Art.clear($('cg')); $('cast').hidden = $('cat').hidden = !!S.cg; if (!S.cg) drawCat(); };
 const spriteFor = c => S.show.find(n => n.split('-')[0] === c) || '';
 const drawCast = active => {
   const box = $('cast'), names = S.show;
@@ -57,14 +57,14 @@ const drawCast = active => {
     let d = [...box.children].find(x => x.dataset.n === n);
     const f = S.faces[n] || 'normal';
     if (!d) { d = document.createElement('div'); d.dataset.n = n; box.append(d); }
-    if (d.dataset.f !== f) { d.dataset.f = f; d.innerHTML = Art.ch(n, f); }
+    if (d.dataset.f !== f) { d.dataset.f = f; Art.put(d, Art.ch(n, f)); }
     const w = innerWidth, off = names.length < 2 ? (w > 900 ? 0 : w > 640 ? 40 : 0) : Math.min(w * .235, 250) * (i ? 1 : -1);
     d.style.setProperty('--x', off + 'px');
     d.classList.toggle('dim', names.length > 1 && !!active && active !== n);
     d.style.zIndex = active === n ? 2 : 1;
   });
 };
-const drawCat = (face = 'normal', on = false) => { const c = $('cat'); c.hidden = !S.cat || !!S.cg; if (!S.cat) return; if (c.dataset.f !== face) { c.dataset.f = face; c.innerHTML = Art.ch('cat', face); } c.classList.toggle('on', on); };
+const drawCat = (face = 'normal', on = false) => { const c = $('cat'); c.hidden = !S.cat || !!S.cg; if (!S.cat) return; if (c.dataset.f !== face) { c.dataset.f = face; Art.put(c, Art.ch('cat', face)); } c.classList.toggle('on', on); };
 const thread = () => {
   const p = Math.min(100, S.pc / code.length * 100), g0 = GAP, g1 = GAP + 5;
   $('ta').style.width = (S.gap ? g0 : p) + '%';
@@ -206,7 +206,7 @@ const showEnd = () => {
   r.push(v.right ? '你猜到了她会去哪里。赶到的时候，店长还没有报警。' : `你先去了${S.place}，多走了三个小时。`);
   r.push(v.bro ? '你说你是她哥哥，可是答不出她姓什么。' : '你说你认识她，可是答不出她叫什么。');
   $('recap').replaceChildren(...r.map(t => { const p = document.createElement('p'); p.textContent = t; return p; }));
-  $('endpic').innerHTML = Art.cg('title'); $('end').hidden = false; playing = false;
+  Art.put($('endpic'), Art.cg('title')); $('end').hidden = false; playing = false;
   try { localStorage.setItem(KEY, JSON.stringify({ opt })); } catch (e) { /* 同上 */ }
 };
 
@@ -229,7 +229,19 @@ addEventListener('keydown', e => {
   else if (e.key === 'a' || e.key === 'A') $('bAuto').click();
 });
 addEventListener('resize', size);
-$('poster').innerHTML = Art.cg('title');
+Art.put($('poster'), Art.cg('title'));
+
+/* 按出场顺序预先取图 */
+{
+  const want = []; let show = [];
+  for (const c of code) {
+    if (c.op === 'bg') want.push(Art.bg(c.v));
+    else if (c.op === 'cg' && c.v !== 'off') want.push(Art.cg(c.v));
+    else if (c.op === 'show') { show = c.v ? c.v.split(' ') : []; show.forEach(n => want.push(Art.ch(n, 'normal'))); }
+    else if (c.op === 'say' && c.who) { const k = CAST[c.who][1], n = k === 'cat' ? 'cat' : show.find(x => x.split('-')[0] === k); if (n) want.push(Art.ch(n, c.face)); }
+  }
+  addEventListener('load', () => Art.preload(want));
+}
 $('bCont').hidden = !revive(saved);
 size(); rain();
 const hot = window.claude?.hot;

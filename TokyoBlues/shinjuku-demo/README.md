@@ -37,8 +37,25 @@
 | 文件 | 内容 |
 |---|---|
 | `story.js` | 全部剧本和线索。只改台词就改这个，写法在文件开头 |
-| `art.js` | 所有人物和场景，用代码画的原创矢量图 |
+| `img/` | 所有人物、场景和特写，本地生图模型画的位图 |
+| `art.js` | 哪个名字用哪张图、预先取图 |
 | `audio.js` | 音乐、环境声和音效，浏览器现场合成 |
 | `engine.js` / `style.css` / `index.html` | 播放器和界面 |
 
-没有使用原作者的截图或人设图，人物外形按设定重画。改动 `story.js` 后，旧存档会从当时那一章的开头继续。
+没有使用原作者的截图或人设图，人物外形按设定的文字描述重画。改动 `story.js` 后，旧存档会从当时那一章的开头继续。
+
+## 美术
+
+人物、场景和特写由开源模型 Stable Diffusion XL base 1.0 在云端容器的 CPU 上本地生成，没有调用付费或在线的绘图接口。同一个人的不同表情只重画脸部，身体是同一张图。
+
+招牌、海报、标签上的日文是另外用字体贴上去的，因为模型写不准字。店名和商品名都是虚构的。
+
+五个场景以自由许可的真实照片作构图底稿，再由模型重画成插画，并去掉了真实店名、品牌和行人：
+
+| 场景 | 照片 | 作者 | 许可 |
+|---|---|---|---|
+| 歌舞伎町 | [Walking in Kabukichō, Shinjuku](https://commons.wikimedia.org/wiki/File:Walking_in_Kabukich%C5%8D,_Shinjuku_(53417100205).jpg) | Stephen Kelly | CC BY 2.0 |
+| 便利店 | [Convenience store at night in Osaka](https://commons.wikimedia.org/wiki/File:7-Eleven_convenience_store_at_night_in_Osaka,_Japan.jpg) | Wiki.cullin | CC0 1.0 |
+| 自动贩卖机 | [Three Vending Machines Japan Night](https://commons.wikimedia.org/wiki/File:Three_Vending_Machines_Japan_Night.jpg) | mrhayata | CC BY-SA 2.0，改编图沿用同一许可 |
+| 团地外观 | [団地生活](https://commons.wikimedia.org/wiki/File:%E5%9B%A3%E5%9C%B0%E7%94%9F%E6%B4%BB_(4577606223).jpg) | mxmstryo | CC BY 2.0 |
+| 美裕家 | [ダイニング キッチン](https://commons.wikimedia.org/wiki/File:%E3%83%80%E3%82%A4%E3%83%8B%E3%83%B3%E3%82%B0_%E3%82%AD%E3%83%83%E3%83%81%E3%83%B3_(28587209928).jpg) | Steve Watkins | CC BY 2.0 |
