@@ -37,6 +37,12 @@ const fresh = () => ({ pc: 0, vars: {}, clues: [], log: [], bg: 'room', cg: '', 
 let S = fresh(), opt = { vol: 80, speed: 30 }, waiting = null, typing = 0, full = '', auto = false, autoT = 0, busy = false, waitT = 0, letterAt = 0, letterText = [], who = '', playing = false;
 const load = () => { try { return JSON.parse(localStorage.getItem(KEY)) || {}; } catch (e) { return {}; } };
 const save = () => { try { localStorage.setItem(KEY, JSON.stringify({ s: S, opt, v: code.length })); } catch (e) { /* 存不了也能玩 */ } };
+// 剧本改过以后，旧存档的位置对不上，就回到当时那一章的开头
+const revive = o => {
+  if (!o.s) return null; if (o.v === code.length) return o.s;
+  const i = code.findIndex(c => c.op === 'chap' && c.v === o.s.chap);
+  return i < 0 ? null : { ...fresh(), ...o.s, pc: i, cg: '', show: [], faces: {}, gap: i / code.length * 100 > GAP ? 1 : 0 };
+};
 const saved = load(); if (saved.opt) opt = { ...opt, ...saved.opt };
 
 /* ---------- 画面 ---------- */
@@ -207,9 +213,9 @@ const showEnd = () => {
 /* ---------- 开始 ---------- */
 const reset = () => { clearInterval(typing); clearTimeout(autoT); clearTimeout(waitT); typing = 0; ['title', 'end', 'panel', 'letter', 'logic', 'card'].forEach(i => $(i).hidden = true); $('choices').replaceChildren(); $('cast').replaceChildren(); $('box').hidden = true; busy = false; };
 const begin = st => { reset(); S = st || fresh(); playing = true; Sound.start(); Sound.volume(opt.vol / 100); stage(); if (!st) $('bar').hidden = true; if (st && ['say', 'card'].includes(code[S.pc].op)) S.log.pop(); run(); };
-const toTitle = () => { const o = load(); reset(); playing = false; waiting = null; auto = false; $('bAuto').setAttribute('aria-pressed', false); Sound.amb('none'); Sound.music('off'); rainOn = false; $('title').hidden = false; $('bCont').hidden = !(o.s && o.v === code.length); };
+const toTitle = () => { const o = load(); reset(); playing = false; waiting = null; auto = false; $('bAuto').setAttribute('aria-pressed', false); Sound.amb('none'); Sound.music('off'); rainOn = false; $('title').hidden = false; $('bCont').hidden = !revive(o); };
 $('bGo').onclick = () => begin();
-$('bCont').onclick = () => begin(load().s);
+$('bCont').onclick = () => begin(revive(load()));
 $('bAgain').onclick = () => begin();
 $('say').onclick = advance; $('card').onclick = advance;
 ['bg', 'cg', 'cast', 'cat'].forEach(i => $(i).onclick = advance);
@@ -224,7 +230,7 @@ addEventListener('keydown', e => {
 });
 addEventListener('resize', size);
 $('poster').innerHTML = Art.cg('title');
-$('bCont').hidden = !(saved.s && saved.v === code.length);
+$('bCont').hidden = !revive(saved);
 size(); rain();
 const hot = window.claude?.hot;
 hot?.snapshot?.(() => ({ on: playing }));
