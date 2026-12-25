@@ -136,3 +136,4 @@ h2,p,ul{margin:0;padding:0}
 }
 @media(max-height:520px){#poster img{object-position:50% 0!important}#title .head p{margin-top:-6px}#say{height:150px;padding-top:14px}#title .head{top:2%}#logo{width:min(320px,50vw)}#text{font-size:16px}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}#next.on{opacity:1}}
+.credits{margin-top:18px;font-size:14px;line-height:1.7}.credits summary{cursor:pointer;min-height:44px;display:flex;align-items:center}.credits p{margin:6px 0;overflow-wrap:anywhere}.credits a{color:inherit}

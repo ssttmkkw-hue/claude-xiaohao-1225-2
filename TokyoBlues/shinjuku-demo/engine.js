@@ -190,11 +190,27 @@ const drawInfer = no => {
 const panel = (t, fill) => { clearTimeout(autoT); $('ptitle').textContent = t; $('pbody').replaceChildren(); fill($('pbody')); $('panel').hidden = false; $('bClose').focus(); };
 const closePanel = () => { $('panel').hidden = true; if (auto && !typing) autoT = setTimeout(advance, 900); };
 $('bLog').onclick = () => panel('记录', b => { S.log.forEach(([n, t]) => { const p = document.createElement('p'); if (n) { const h = document.createElement('b'); h.textContent = n; p.append(h); } p.append(t); b.append(p); }); requestAnimationFrame(() => $('panel').scrollTop = 1e7); });
+const CREDITS = [
+  ['歌舞伎町', 'Walking in Kabukichō, Shinjuku', 'Walking_in_Kabukich%C5%8D,_Shinjuku_(53417100205).jpg', 'Stephen Kelly', 'CC BY 2.0', 'licenses/by/2.0/'],
+  ['便利店', 'Convenience store at night in Osaka', '7-Eleven_convenience_store_at_night_in_Osaka,_Japan.jpg', 'Wiki.cullin', 'CC0 1.0', 'publicdomain/zero/1.0/'],
+  ['自动贩卖机', 'Three Vending Machines Japan Night', 'Three_Vending_Machines_Japan_Night.jpg', 'mrhayata', 'CC BY-SA 2.0', 'licenses/by-sa/2.0/'],
+  ['团地', '団地生活', '%E5%9B%A3%E5%9C%B0%E7%94%9F%E6%B4%BB_(4577606223).jpg', 'mxmstryo', 'CC BY 2.0', 'licenses/by/2.0/'],
+  ['美裕家', 'ダイニング キッチン', '%E3%83%80%E3%82%A4%E3%83%8B%E3%83%B3%E3%82%B0_%E3%82%AD%E3%83%83%E3%83%81%E3%83%B3_(28587209928).jpg', 'Steve Watkins', 'CC BY 2.0', 'licenses/by/2.0/'],
+];
 $('bSet').onclick = () => panel('设置', b => {
   const range = (id, t, v, max, f) => { const l = document.createElement('label'), i = document.createElement('input'); i.type = 'range'; i.id = id; i.min = id === 'speed' ? 10 : 0; i.max = max; i.value = v; i.oninput = () => { f(+i.value); save2(); }; l.append(t, i); b.append(l); };
   range('vol', '音量', opt.vol, 100, v => { opt.vol = v; Sound.volume(v / 100); });
   range('speed', '文字速度，拉到最右为立即显示', opt.speed, 60, v => opt.speed = v);
   const r = document.createElement('div'); r.className = 'row'; const t = document.createElement('button'); t.type = 'button'; t.textContent = '回到标题画面'; t.onclick = toTitle; r.append(t); b.append(r);
+  const d = document.createElement('details'); d.className = 'credits'; const sm = document.createElement('summary'); sm.textContent = '美术来源'; d.append(sm);
+  const line = (...x) => { const p = document.createElement('p'); p.append(...x); d.append(p); };
+  line('插画由开源模型 Stable Diffusion XL 生成。下面几处以真实照片作底稿重画，改动了店名、品牌和行人：');
+  CREDITS.forEach(([what, name, url, by, lic, licUrl]) => {
+    const a = (txt, href) => { const e = document.createElement('a'); e.textContent = txt; e.href = href; e.target = '_blank'; e.rel = 'noopener'; return e; };
+    line(what + '：', a(name, 'https://commons.wikimedia.org/wiki/File:' + url), '，' + by + '，', a(lic, 'https://creativecommons.org/' + licUrl));
+  });
+  line('自动贩卖机一图沿用 CC BY-SA 2.0。');
+  b.append(d);
 });
 const save2 = () => { try { const o = load(); o.opt = opt; localStorage.setItem(KEY, JSON.stringify(o)); } catch (e) { /* 同上 */ } };
 $('bClose').onclick = closePanel;
