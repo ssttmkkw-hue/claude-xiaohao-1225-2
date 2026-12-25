@@ -134,5 +134,5 @@ h2,p,ul{margin:0;padding:0}
   #say{height:clamp(190px,27vh,226px);padding:20px 20px 14px}
   #place{font-size:15px;padding:12px}
 }
-@media(max-height:520px){#say{height:150px;padding-top:14px}#title .head{top:2%}#logo{width:min(320px,50vw)}#text{font-size:16px}}
+@media(max-height:520px){#poster img{object-position:50% 0!important}#title .head p{margin-top:-6px}#say{height:150px;padding-top:14px}#title .head{top:2%}#logo{width:min(320px,50vw)}#text{font-size:16px}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}#next.on{opacity:1}}

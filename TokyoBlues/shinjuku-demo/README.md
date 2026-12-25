@@ -46,16 +46,22 @@
 
 ## 美术
 
-人物、场景和特写由开源模型 Stable Diffusion XL base 1.0 在云端容器的 CPU 上本地生成，没有调用付费或在线的绘图接口。同一个人的不同表情只重画脸部，身体是同一张图。
+人物、场景和特写由开源模型 Stable Diffusion XL base 1.0 在云端容器的 CPU 上本地生成，没有调用付费或在线的绘图接口。同一个人的不同表情只重画脸部，身体是同一张图。坐在便利店门口的几幕和标题图，是每个人单独画好、合到店门前，再整体重画一遍；这几张另有竖版（文件名带 `-p`），竖屏时自动换上。
 
-招牌、海报、标签上的日文是另外用字体贴上去的，因为模型写不准字。店名和商品名都是虚构的。
+招牌、海报、标签上的日文是另外用字体贴上去的，因为模型写不准字；字体都来自 Google Fonts，开放字体许可（OFL）。店名和商品名都是虚构的。
 
 五个场景以自由许可的真实照片作构图底稿，再由模型重画成插画，并去掉了真实店名、品牌和行人：
 
 | 场景 | 照片 | 作者 | 许可 |
 |---|---|---|---|
 | 歌舞伎町 | [Walking in Kabukichō, Shinjuku](https://commons.wikimedia.org/wiki/File:Walking_in_Kabukich%C5%8D,_Shinjuku_(53417100205).jpg) | Stephen Kelly | CC BY 2.0 |
-| 便利店 | [Convenience store at night in Osaka](https://commons.wikimedia.org/wiki/File:7-Eleven_convenience_store_at_night_in_Osaka,_Japan.jpg) | Wiki.cullin | CC0 1.0 |
+| 便利店，包括门口几幕 | [Convenience store at night in Osaka](https://commons.wikimedia.org/wiki/File:7-Eleven_convenience_store_at_night_in_Osaka,_Japan.jpg) | Wiki.cullin | CC0 1.0 |
 | 自动贩卖机 | [Three Vending Machines Japan Night](https://commons.wikimedia.org/wiki/File:Three_Vending_Machines_Japan_Night.jpg) | mrhayata | CC BY-SA 2.0，改编图沿用同一许可 |
 | 团地外观 | [団地生活](https://commons.wikimedia.org/wiki/File:%E5%9B%A3%E5%9C%B0%E7%94%9F%E6%B4%BB_(4577606223).jpg) | mxmstryo | CC BY 2.0 |
 | 美裕家 | [ダイニング キッチン](https://commons.wikimedia.org/wiki/File:%E3%83%80%E3%82%A4%E3%83%8B%E3%83%B3%E3%82%B0_%E3%82%AD%E3%83%83%E3%83%81%E3%83%B3_(28587209928).jpg) | Steve Watkins | CC BY 2.0 |
+
+## 检查过什么
+
+2026-12-25 用自动脚本在 390×844、1280×760、360×640 三种屏幕上各从头玩到结局：没有报错、缺图和文字溢出。另外检查了中途续玩、旧存档续玩、手机转屏换图，以及 844×390 横屏手机和 820×1180 平板的标题与门口几幕。
+
+没有检查的：声音只确认能运行，没有人试听；没有在真手机上玩过。
