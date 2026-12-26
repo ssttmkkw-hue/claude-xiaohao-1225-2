@@ -63,3 +63,9 @@ docs/story 下 node 10-read.mjs 六路通过，加 ABF 冒认哥哥 可连读。
 接 7c1f482。主绘雪国漏墨、挡光、压痕三张同机位 CG，逐张验收见 [MANIFEST](../../art-codex/MANIFEST.md)。[借一只手](../story/11-借一只手.md) 三读调整按纸、漏墨和收起回看的时机，保留二稿末句。
 
 docs/story 下 node 11-read.mjs 六路通过，加 ABF 认识她 可连读选段。02、04、06 至 10 回归通过。未接 demo，未测实体手机。下轮主写五月寄存。
+
+## 12 · 2026-12-27 JST
+
+接 0a432d1。主写[哪一床](../story/12-哪一床.md)五场，三读调整拍照动机、三声环响和人形起点。试设雪国代收晚件、退信标月份。新增[月见柜台](../../art-codex/backgrounds/bg-tsukimi.png)，已验图登记。
+
+docs/story 下 node 12-read.mjs --read 串五月午市与一月选段，检查揭示顺序和图档。02、04、06 至 11 默认回归通过。未接 demo 或测实体手机。下轮主绘冬景。
