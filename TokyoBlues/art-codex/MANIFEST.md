@@ -1,4 +1,4 @@
-# 美术候选 01–02
+# 美术候选 01–03
 
 [分场稿](../docs/story/01-没有口袋的魔女.md) · [生成提示](PROMPTS.md)
 
@@ -45,3 +45,10 @@
 |[characters/rin_smile.png](characters/rin_smile.png)|透明立绘|早川凛制服|微笑|1024×1536|二·巡逻与七·店外|同名重绘|是，整套|
 |[backgrounds/bg-tabata-bench-portrait.png](backgrounds/bg-tabata-bench-portrait.png)|背景|田端夜路|秋夜|941×1672|五·长椅|02 竖版另绘|竖屏候选，灯在左，底部留空|
 |[cg/cg-peach-tin.png](cg/cg-peach-tin.png)|特写|雪国门槛|雨后晨光|1672×941|四·拔钉后|02 新绘|配二稿罐身台词，翻看 F 时复用|
+|[characters/ksenia_normal.png](characters/ksenia_normal.png)|透明立绘|克谢妮娅|迎客|1024×1536|五月·点汤|03 新绘|金色盘辫、绿围裙、画右雪花环|
+|[characters/ksenia_listen.png](characters/ksenia_listen.png)|透明立绘|克谢妮娅|认真听|1024×1536|二月·问名|03 差分|沿用常态轮廓|
+|[characters/fujii_normal.png](characters/fujii_normal.png)|透明立绘|藤井|常态|1024×1536|十一月·收台|03 新绘|圆镜、短髭、白厨衣|
+|[characters/guest_normal.png](characters/guest_normal.png)|透明立绘|靠门的客人|常态|1024×1536|五月至二月|03 新绘|橄榄夹克、蓝格衬衫|
+|[characters/hana_normal.png](characters/hana_normal.png)|透明立绘|花|人形常态|1024×1536|十月·万圣节|03 新绘|白短发、梅色双结、无袋黑裙|
+
+03 以凛制服常态作画风参考。四人均验深浅底。差分原稿混入底色，仅合成眉口，逐像素核对透明通道一致。[三场稿](../docs/story/03-靠门的位子.md) 竖屏静态试排用 360×640，框顶 y=480，空椅下沿约 y=420。雪国昼夜底上克谢妮娅宽 320、顶 y=62，雪花贴近框顶，线索场建议上移 12。花帽尖几乎贴顶，勿再裁头。
