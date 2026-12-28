@@ -2,23 +2,46 @@
 <html lang="zh">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>折过去 · 字位试排</title>
+<title>你念慢一点 · 点菜单</title>
 <style>
 body{margin:0;background:#191919;color:#eee;text-align:center}
-svg{display:block;width:100%;max-height:90vh}
-text{font:32px serif;fill:#34323b}
-label{display:inline-block;padding:.6em}
-#morning{visibility:hidden}
-input:checked~svg #morning{visibility:visible}
-input:checked~svg #time{visibility:hidden}
+button{font:inherit;padding:.6em;background:none;color:inherit;border:0}
+button[aria-pressed=true]{color:#ffda90;border-bottom:2px solid}
+svg{display:block;width:100%;max-height:85vh}
+text{font:40px KaiTi,serif;fill:#443630}
+#small{font-size:9px}
 </style>
-<input type="checkbox" id="day"><label for="day">次晨九点一刻</label>
-<svg viewBox="0 0 1672 941" xmlns="http://www.w3.org/2000/svg" aria-label="公告背面和点菜单">
-<image width="1672" height="941" href="cg-parents-night.png"/>
-<image id="morning" width="1672" height="941" href="cg-parents-morning.png"/>
-<text x="914" y="275">十一月一日</text>
-<text x="965" y="340">预取</text>
-<text id="time" x="1140" y="340">早六点</text>
-<text x="675" y="668" text-anchor="middle" transform="rotate(-16 675 658)">花</text>
+<nav aria-label="镜头"></nav>
+<svg xmlns="http://www.w3.org/2000/svg" aria-label="点菜单局部">
+<image/>
+<text id="small" transform="translate(603 669) rotate(-16)" style="font:9px serif;fill:#443630">
+<tspan x="0" y="0">花</tspan><tspan x="0" y="13">十月三十一日　小春　十七号</tspan><tspan x="0" y="26">十一月一日</tspan><tspan x="53" y="26">预取　　　　早六点</tspan>
+</text>
+<text id="fold" y="355"></text>
 </svg>
+<script>
+const svg=document.querySelector('svg'), photo=document.querySelector('image'), fold=document.querySelector('#fold')
+const shots=[
+ ['夜桌','parents-night','538 550 268 220'],
+ ['正折','fold-time','0 0 1182 662','早六点',355],
+ ['反折','fold-booking','0 0 1182 662','预取',735],
+ ['次晨九点一刻','parents-morning','530 550 268 220']
+]
+shots.forEach(([title,file,box,word,x],i)=>{
+ const b=document.createElement('button')
+ b.textContent=title
+ document.querySelector('nav').append(b)
+ b.onclick=()=>{
+  document.querySelectorAll('button').forEach(el=>el.setAttribute('aria-pressed',el===b))
+  svg.setAttribute('viewBox',box)
+  photo.setAttribute('href','cg-'+file+'.png')
+  photo.setAttribute('width',word?1182:1672)
+  photo.setAttribute('height',word?662:941)
+  fold.textContent=word||''
+  fold.setAttribute('x',x||0)
+  document.querySelector('#small').setAttribute('visibility',word?'hidden':'visible')
+ }
+ if(i===Number(location.hash.slice(1)))b.click()
+})
+</script>
 </html>
