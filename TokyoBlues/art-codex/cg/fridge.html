@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="zh"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>雪国 · 晚饭单试排</title>
+<style>
+body{background:#211b19;color:linen;text-align:center;margin:0}
+button{margin:.6em .2em;padding:.6em;border:1px solid tan;background:transparent;color:inherit}
+[aria-pressed=true]{color:#241613;background:wheat}
+svg{display:block;width:100%;max-height:84vh}
+text{font:29px serif;fill:#393036}
+</style>
+<nav><button>二月四日</button><button>开门前</button><button>挪纸后</button><button>三月末</button></nav>
+<svg viewBox="0 0 1672 941" role="img" aria-label="雪国冰箱上的晚饭单">
+<image width="1672" height="941"/>
+<g id="paper">
+<text x="112" y="60">二月三日　两点 去藤井家</text>
+<text x="115" y="108">不知道　回来吃了</text>
+<text x="230" y="145">六点半</text>
+<g fill="none" stroke="#49332a" stroke-width="3">
+<ellipse cx="159" cy="98" rx="53" ry="21"/>
+<ellipse cx="274" cy="135" rx="54" ry="20"/>
+</g>
+<text x="16" y="184">四日　吃了</text>
+<g id="days"></g></g></svg>
+<p>日期仅试占位。挪纸前看门缝，挪纸后看右下角。</p>
+<script>
+const buttons=[...document.querySelectorAll('button')]
+function show(i){
+ const moved=i>=2
+ buttons.forEach((b,j)=>b.setAttribute('aria-pressed',i===j))
+ document.querySelector('image').setAttribute('href',moved?'cg-fridge-late.png':'cg-fridge-early.png')
+ document.querySelector('#paper').setAttribute('transform',moved?'translate(322 57)':'translate(495 60)')
+ let rows=''
+ function date(x,y,d){
+   rows+='<text x="'+x+'" y="'+y+'">'+d+'</text>'
+ }
+ if(i) for(let n=0;n<24;n++) date(24+n%6*107,236+Math.floor(n/6)*56,n===23?'二十八':n+5)
+ if(i===3){
+   date(20,465,'三月')
+   for(let n=0;n<31;n++)date(24+n%6*107,514+Math.floor(n/6)*51,n+1)
+ }
+ document.querySelector('#days').innerHTML=rows
+}
+buttons.forEach((b,i)=>b.onclick=()=>show(i))
+show(0)
+</script></html>
